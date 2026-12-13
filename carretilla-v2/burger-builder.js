@@ -33,7 +33,7 @@
     { name: 'BBQ', color: '#7A3B1E', kind: 'drizzle' },
     { name: 'Ají amarillo', color: '#F2B705', kind: 'drizzle' },
     { name: 'Mayonesa de trufa', color: '#EDE3CB', kind: 'drizzle' },
-    { name: '????', color: '#BFD3A0', kind: 'drizzle' }, // pendiente: tapada en el póster
+    { name: 'Salsa de aceitunas', color: '#6E4A5C', kind: 'drizzle' },
     { name: 'Salsa de pimiento', color: '#D4451F', kind: 'drizzle' },
     { name: 'Guacamole', color: '#7FA64B', kind: 'drizzle' }
   ];
@@ -305,7 +305,7 @@
       picked.prote = {}; picked.topping = {}; picked.salsa = {};
       azar(PROTES, 1).forEach(i => { picked.prote[i.name] = 1; });
       azar(TOPPINGS, 2 + Math.floor(Math.random() * 3)).forEach(i => { picked.topping[i.name] = 1; });
-      azar(SALSAS.filter(s => s.name !== '????'), 1 + Math.floor(Math.random() * 2)).forEach(i => { picked.salsa[i.name] = 1; });
+      azar(SALSAS,1 + Math.floor(Math.random() * 2)).forEach(i => { picked.salsa[i.name] = 1; });
       pintarOpciones();
       render();
       $('[data-stack]').scrollIntoView({ block: 'center' });

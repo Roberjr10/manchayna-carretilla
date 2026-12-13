@@ -66,7 +66,7 @@ window.MENU_DATA = [
     id: 'carnes',
     name: 'Carnes',
     items: [
-      { name: 'Costillas a la BBQ', desc: '400 g de costillas ahumadas con patatas rejilla y salsa BBQ o sweet whisky.', price: '15,90€', image: U + 'costillas.webp', origin: 'USA', spec: '400 g', ing: ['Costillas ahumadas', 'Patatas rejilla', 'Salsa BBQ o sweet whisky'] },
+      { name: 'Costillas a la BBQ', desc: '400 g de costillas ahumadas con patatas rejilla y salsa BBQ o sweet whisky.', price: '15,90€', origin: 'USA', spec: '400 g', ing: ['Costillas ahumadas', 'Patatas rejilla', 'Salsa BBQ o sweet whisky'] },
       { name: 'Lomo bajo de vaca vieja', desc: '400–500 g a la parrilla con ensalada, patatas fritas y nuestra salsa de 5 pimientas.', price: '16,90€' }
     ]
   },

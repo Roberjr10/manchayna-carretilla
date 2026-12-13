@@ -45,7 +45,7 @@ Son 10 minutos de trabajo: mover los archivos y ajustar las rutas. Pídemelo y l
 - [ ] Probar un pedido real de principio a fin desde un móvil.
 
 ## Pendiente de datos vuestros
-- [ ] La salsa que en el configurador aparece como **«????»** (quedó tapada en el póster).
+- [x] La salsa que en el configurador aparecía como **«????»**: es la salsa de aceitunas.
 - [ ] Fecha de fin de la promoción de «Crea tu propia Manchayna», si se quiere avisar.
 - [ ] Zona de reparto y coste del envío, si queréis que salgan escritos en la web.
       Ahora mismo dice que se confirman por WhatsApp.
