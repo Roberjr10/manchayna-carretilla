@@ -103,9 +103,17 @@
 
   /* ---------- Abierto / cerrado ---------- */
   const hh = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
-  const d = new Date();
-  const mins = d.getHours() * 60 + d.getMinutes();
-  const openDay = M.days.includes(d.getDay());
+  // Siempre hora del local (Madrid), aunque el móvil del cliente esté en otra zona horaria
+  const madrid = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Madrid', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    return { date: `${p.year}-${p.month}-${p.day}`, mins: p.hour * 60 + +p.minute,
+      day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday) };
+  };
+  const { mins, day: weekday } = madrid();
+  const openDay = M.days.includes(weekday);
   const now = openDay && M.slots.find(([a, b]) => mins >= a && mins < b);
   const next = openDay && M.slots.find(([a]) => mins < a);
   const status = now ? `<b>Abierto</b><span class="more"> · hasta las ${hh(now[1])}</span>` : `<b>Cerrado</b><span class="more"> · ${next ? `abre a las ${hh(next[0])}` : 'abrimos mié–dom'}</span>`;
@@ -277,7 +285,7 @@
   zoom.addEventListener('click', e => { if (e.target === zoom || e.target === zInner || e.target.classList.contains('zoom-ph')) zoom.close(); });
 
   /* ---------- Reserva: solo días abiertos y horas que no han pasado ---------- */
-  const today = () => new Date().toLocaleDateString('sv-SE'); // AAAA-MM-DD en hora local (toISOString es UTC)
+  const today = () => madrid().date; // AAAA-MM-DD en Madrid (toISOString es UTC)
   $$('[data-wa-form]').forEach(form => {
     const day = form.querySelector('input[type=date]');
     const time = form.querySelector('select[name=hora]');
@@ -288,7 +296,7 @@
       const d = day.value && new Date(day.value + 'T12:00');
       day.setCustomValidity(d && !M.days.includes(d.getDay()) ? 'Lunes y martes cerramos. Elige de miércoles a domingo.' : '');
       if (!time) return;
-      const n = new Date(), mins = n.getHours() * 60 + n.getMinutes();
+      const { mins } = madrid();
       [...time.options].forEach(o => {
         const [h, m] = o.value.split(':');
         o.disabled = !!m && day.value === today() && h * 60 + +m <= mins;
