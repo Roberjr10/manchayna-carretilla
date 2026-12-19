@@ -158,6 +158,16 @@
           <span class="l-price">${eur(num(i.price) * q)}</span></li>`).join('')
         : '<li class="empty">Tu pedido está vacío. Añade algo de la carta.</li>';
     });
+    // Sugerencia: si falta un entrante o un batido, se ofrece el primero de esa categoría
+    const cat = id => MENU_DATA.find(c => c.id === id)?.items || [];
+    const sug = count ? ['entrantes', 'batidos'].filter(id => !lines().some(([i]) => cat(id).includes(i))).map(id => cat(id)[0]).filter(Boolean) : [];
+    $$('[data-cart-list]').forEach(list => {
+      let box = list.nextElementSibling?.matches('.cart-upsell') ? list.nextElementSibling : null;
+      if (!sug.length) return box?.remove();
+      if (!box) { box = document.createElement('div'); box.className = 'cart-upsell'; list.after(box); }
+      box.innerHTML = '<p>¿Lo completas?</p>' + sug.map(i =>
+        `<button type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+ ${esc(i.name)} <b>${eur(num(i.price))}</b></button>`).join('');
+    });
     $$('[data-order] [type=submit]').forEach(b => { b.disabled = !count; });
     if (count) $$('[data-sent]').forEach(n => n.remove()); // nuevo pedido: fuera la confirmación anterior
   }
@@ -165,7 +175,10 @@
   document.addEventListener('click', e => {
     const add = e.target.closest('[data-add]');
     const dec = e.target.closest('[data-dec]');
-    if (add) { cart.set(add.dataset.add, (cart.get(add.dataset.add) || 0) + 1); renderCart(true); }
+    if (add) {
+      if (add.closest('.cart-upsell')) track('Sugerencia añadida', { plato: add.dataset.add });
+      cart.set(add.dataset.add, (cart.get(add.dataset.add) || 0) + 1); renderCart(true);
+    }
     if (dec) {
       const q = cart.get(dec.dataset.dec) - 1;
       q > 0 ? cart.set(dec.dataset.dec, q) : cart.delete(dec.dataset.dec);
