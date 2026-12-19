@@ -449,6 +449,9 @@ dialog.cart { max-width: min(540px, 100vw - 20px); background: var(--card); colo
 .cart-allergy { padding: 12px 14px; border: 1px dashed rgba(255, 178, 30, .6); border-radius: 12px; color: var(--txt); font-size: 13.5px; line-height: 1.45; }
 .cart-allergy b { color: var(--amber); }
 .cart-allergy a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.cart-sent { margin-bottom: 14px; padding: 12px 14px; border: 1px solid rgba(37, 211, 102, .55); border-radius: 12px; background: rgba(37, 211, 102, .1); font-size: 14px; line-height: 1.45; }
+.cart-sent b { display: block; color: #25D366; }
+.cart-sent a { display: inline-block; margin-top: 6px; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) {
   /* enlaces de pie y contacto: zona de toque cómoda */
   .ft a, .info-list a { display: inline-block; padding: 8px 0; }

@@ -14,6 +14,18 @@
   const showOrigin = 'origins' in body.dataset;
   const TAGS = { nuevo: 'Nueva', veggie: 'Veggie', picante: 'Picante' };
 
+  /* ---------- Analítica sin cookies (Umami) ---------- */
+  // data-domains: solo cuenta en manchayna.es (ni en local ni en github.io)
+  if (M.umamiId) {
+    const s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://cloud.umami.is/script.js';
+    s.dataset.websiteId = M.umamiId;
+    s.dataset.domains = 'manchayna.es';
+    document.head.append(s);
+  }
+  const track = (name, data) => window.umami?.track(name, data);
+
   /* ---------- Carta ---------- */
   const item = i => {
     const badges = (i.tags || []).filter(t => TAGS[t]).map(t => `<span class="badge b-${t}">${TAGS[t]}</span>`).join('');
@@ -139,6 +151,7 @@
         : '<li class="empty">Tu pedido está vacío. Añade algo de la carta.</li>';
     });
     $$('[data-order] [type=submit]').forEach(b => { b.disabled = !count; });
+    if (count) $$('[data-sent]').forEach(n => n.remove()); // nuevo pedido: fuera la confirmación anterior
   }
 
   document.addEventListener('click', e => {
@@ -178,12 +191,27 @@
         f.notas.value ? `Notas: ${f.notas.value}` : ''
       ].filter(Boolean).join('\n');
       window.open(wa(msg), '_blank', 'noopener');
+      track('Pedido enviado', { total: Math.round(total()), entrega: f.entrega.value });
+      // Vaciar para evitar pedidos repetidos; el enlace guarda el mensaje por si WhatsApp no se abrió
+      cart.clear();
+      form.reset();
+      form.dispatchEvent(new Event('change')); // oculta otra vez la dirección
+      const sent = document.createElement('p');
+      sent.className = 'cart-sent';
+      sent.dataset.sent = '';
+      sent.setAttribute('role', 'status');
+      sent.innerHTML = '<b>¡Pedido listo en WhatsApp!</b> Pulsa «Enviar» en el chat para que nos llegue; te lo confirmamos allí. <a target="_blank" rel="noopener">¿No se ha abierto? Ábrelo otra vez</a>';
+      sent.querySelector('a').href = wa(msg);
+      form.closest('dialog').querySelector('[data-sent]')?.remove();
+      form.closest('dialog').querySelector('.cart-head').after(sent);
+      renderCart();
     }
     if (form.matches('[data-wa-form]')) {
       e.preventDefault();
       const fields = [...form.elements].filter(el => el.name && el.value && (el.type !== 'radio' || el.checked));
       const msg = [form.dataset.waForm, ...fields.map(el => `${el.labels[0].textContent.trim()}: ${el.value}`)].join('\n');
       window.open(wa(msg), '_blank', 'noopener');
+      track('Reserva enviada');
     }
   });
 

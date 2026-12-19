@@ -114,5 +114,8 @@ window.MANCHAYNA = {
   mapEmbed: 'https://maps.google.com/maps?q=Av.%20de%20la%20Alameda%208%2C%2028140%20Fuente%20el%20Saz%20de%20Jarama&t=m&z=17&output=embed',
   // Miércoles a domingo (0 = domingo). Minutos desde medianoche.
   days: [0, 3, 4, 5, 6],
-  slots: [[720, 1020], [1140, 1410]]
+  slots: [[720, 1020], [1140, 1410]],
+  // Analítica sin cookies (Umami Cloud). Vacío = no se carga nada.
+  // Pegar aquí el "Website ID" de cloud.umami.is (Settings → Websites → Edit).
+  umamiId: ''
 };
