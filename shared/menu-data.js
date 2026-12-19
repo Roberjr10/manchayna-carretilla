@@ -13,7 +13,7 @@
      ing    (opcional) ingredientes que se muestran al ampliar la foto
    ========================================================================== */
 
-const U = '../shared/img/menu/';  // fotos propias, ya no dependemos de manchayna.es
+const U = new URL('img/menu/', document.currentScript.src).href;  // fotos propias; ruta relativa a este archivo, vale desde cualquier página
 
 window.MENU_DATA = [
   {

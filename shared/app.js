@@ -79,7 +79,15 @@
   });
   $$('[data-tel]').forEach(a => { a.href = 'tel:' + M.tel; });
   $$('[data-maps]').forEach(a => { a.href = M.maps; a.target = '_blank'; a.rel = 'noopener'; });
-  $$('[data-map]').forEach(f => { f.src = M.mapEmbed; });
+  // El mapa de Google se carga solo cuando el visitante lo pide (privacidad: cookies de Google)
+  $$('[data-map]').forEach(box => box.querySelector('button').addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.className = 'map';
+    f.title = 'Mapa: Manchayna en Fuente el Saz de Jarama';
+    f.src = M.mapEmbed;
+    box.replaceWith(f);
+    f.focus();
+  }));
 
   /* ---------- Abierto / cerrado ---------- */
   const hh = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;

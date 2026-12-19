@@ -11,8 +11,8 @@ Pasos para sustituir la web de WordPress por esta. En orden.
 - [ ] Comprueba quién gestiona el dominio y dónde están los DNS.
 
 ## Estructura (recomendado hacerlo antes de publicar)
-Hoy las páginas viven en `/carretilla-v2/`. En el dominio definitivo deberían estar
-en la raíz, para que las direcciones queden limpias:
+HECHO (13/12/2026): las páginas ya están en la raíz. `carretilla-v2/` solo redirige
+a las nuevas direcciones de la vista previa. Equivalencias:
 
 | Ahora | Al publicar |
 |---|---|
@@ -20,7 +20,7 @@ en la raíz, para que las direcciones queden limpias:
 | manchayna.es/carretilla-v2/carta.html | manchayna.es/carta/ |
 | manchayna.es/carretilla-v2/crea-tu-burger.html | manchayna.es/crea-tu-burger/ |
 
-Son 10 minutos de trabajo: mover los archivos y ajustar las rutas. Pídemelo y lo hago.
+Legales: `/aviso-legal/`, `/privacidad/`, `/cookies/`. CSS y JS de la web en `shared/`.
 
 ## Cambios obligatorios en el código antes de publicar
 - [ ] **Quitar el bloqueo a Google**: borrar `<meta name="robots" content="noindex, nofollow">`

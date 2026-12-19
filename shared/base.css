@@ -1,4 +1,10 @@
 /* Base común de las tres propuestas */
+/* Fuentes servidas desde la propia web (sin Google Fonts: no se envía la IP del visitante a Google).
+   Solo juego latino (incluye ñ, tildes, ¿¡ y €). Licencia SIL Open Font License. */
+@font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/anton-latin.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("fonts/archivo-latin-var.woff2") format("woff2"); }
+@font-face { font-family: "Bebas Neue"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/bebas-neue-latin.woff2") format("woff2"); }
+
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, h4, p, ul, ol, figure, dl, dd, fieldset { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
