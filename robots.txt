@@ -1,5 +1,5 @@
-# Activo cuando la web esté en manchayna.es.
-# Mientras siga en github.io, las páginas llevan noindex y Google no las indexa.
+# Activo en manchayna.es (VPS).
+# El repo lleva noindex (para que no se indexe github.io); deploy/publicar.sh lo quita en el VPS.
 User-agent: *
 Allow: /
 
