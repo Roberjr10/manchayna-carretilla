@@ -428,6 +428,7 @@ dialog.cart { max-width: min(540px, 100vw - 20px); background: var(--card); colo
 .cart-list .l-price { font-family: "Bebas Neue", Impact, sans-serif; font-size: 21px; color: var(--amber); }
 .cart-total-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--muted); }
 .cart-total-row b { font-family: "Bebas Neue", Impact, sans-serif; font-size: 38px; letter-spacing: .02em; color: var(--amber); text-shadow: var(--glow-amber); }
+.cart-total-row small { text-transform: none; letter-spacing: 0; font-size: 12px; }
 .cart-form { grid-template-columns: 1fr; gap: 14px; }
 .cart-form .btn { width: 100%; }
 
