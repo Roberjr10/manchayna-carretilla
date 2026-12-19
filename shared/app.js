@@ -276,8 +276,33 @@
   });
   zoom.addEventListener('click', e => { if (e.target === zoom || e.target === zInner || e.target.classList.contains('zoom-ph')) zoom.close(); });
 
-  // Fecha mínima de reserva = hoy
-  $$('input[type=date]').forEach(i => { i.min = new Date().toISOString().slice(0, 10); });
+  /* ---------- Reserva: solo días abiertos y horas que no han pasado ---------- */
+  const today = () => new Date().toLocaleDateString('sv-SE'); // AAAA-MM-DD en hora local (toISOString es UTC)
+  $$('[data-wa-form]').forEach(form => {
+    const day = form.querySelector('input[type=date]');
+    const time = form.querySelector('select[name=hora]');
+    if (!day) return;
+    day.min = today();
+    const check = () => {
+      day.min = today(); // por si la página lleva abierta desde ayer
+      const d = day.value && new Date(day.value + 'T12:00');
+      day.setCustomValidity(d && !M.days.includes(d.getDay()) ? 'Lunes y martes cerramos. Elige de miércoles a domingo.' : '');
+      if (!time) return;
+      const n = new Date(), mins = n.getHours() * 60 + n.getMinutes();
+      [...time.options].forEach(o => {
+        const [h, m] = o.value.split(':');
+        o.disabled = !!m && day.value === today() && h * 60 + +m <= mins;
+      });
+      if (time.selectedOptions[0]?.disabled) time.value = '';
+    };
+    day.addEventListener('change', () => { check(); day.reportValidity(); });
+    time?.addEventListener('focus', check); // al abrir la lista, horas al día
+    // la hora elegida pudo pasar con la página abierta: se vuelve a mirar antes de abrir WhatsApp
+    form.addEventListener('submit', e => {
+      check();
+      if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); form.reportValidity(); }
+    }, true);
+  });
 
   renderCart();
 })();
