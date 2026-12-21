@@ -117,5 +117,10 @@ window.MANCHAYNA = {
   slots: [[720, 1020], [1140, 1410]],
   // Analítica sin cookies (Umami Cloud). Vacío = no se carga nada.
   // Pegar aquí el "Website ID" de cloud.umami.is (Settings → Websites → Edit).
-  umamiId: ''
+  umamiId: '',
+  // Reseñas de Google. reviewUrl: enlace «Pedir reseñas» del Perfil de Empresa de Google
+  // (g.page/r/...); vacío = se usa el de Google Maps. reviews: SOLO reseñas reales elegidas
+  // por el local, p. ej. { text: '...', author: 'Laura G.', stars: 5 }. Vacío = solo botones.
+  reviewUrl: '',
+  reviews: []
 };

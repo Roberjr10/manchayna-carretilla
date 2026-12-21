@@ -91,6 +91,13 @@
   });
   $$('[data-tel]').forEach(a => { a.href = 'tel:' + M.tel; });
   $$('[data-maps]').forEach(a => { a.href = M.maps; a.target = '_blank'; a.rel = 'noopener'; });
+  $$('[data-review]').forEach(a => { a.href = M.reviewUrl || M.maps; });
+  $$('[data-review-list]').forEach(list => {
+    list.hidden = !M.reviews.length;
+    list.innerHTML = M.reviews.map(r => `<blockquote class="review">
+      <span class="stars" aria-label="${r.stars} de 5 estrellas">${'★'.repeat(r.stars)}</span>
+      <p>«${esc(r.text)}»</p><cite>${esc(r.author)} · Google</cite></blockquote>`).join('');
+  });
   // El mapa de Google se carga solo cuando el visitante lo pide (privacidad: cookies de Google)
   $$('[data-map]').forEach(box => box.querySelector('button').addEventListener('click', () => {
     const f = document.createElement('iframe');
