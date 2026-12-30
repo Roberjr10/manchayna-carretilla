@@ -130,6 +130,24 @@
     el.textContent = openDay ? `Hoy: ${M.slots.map(([a, b]) => `${hh(a)}–${hh(b)}`).join(' y ')}` : 'Hoy cerrado · abrimos de miércoles a domingo';
   });
 
+  /* ---------- iOS 26: barras fijas desplazadas tras cerrar el teclado (WebKit 297779) ---------- */
+  const vv = window.visualViewport;
+  if (vv) {
+    let t;
+    const fixBars = () => {
+      clearTimeout(t);
+      t = setTimeout(() => { // con la página quieta, para que no tiemble al deslizar
+        const typing = document.activeElement?.matches('input, textarea, select');
+        const zoomed = Math.abs(vv.scale - 1) > .01;
+        document.documentElement.style.setProperty('--vv', (typing || zoomed ? 0 : Math.max(0, vv.offsetTop)) + 'px');
+      }, 150);
+    };
+    vv.addEventListener('resize', fixBars);
+    vv.addEventListener('scroll', fixBars);
+    addEventListener('scroll', fixBars, { passive: true });
+    addEventListener('focusout', fixBars);
+  }
+
   /* ---------- Menú móvil ---------- */
   const toggle = document.querySelector('[data-nav-toggle]');
   const setNav = open => { body.classList.toggle('nav-open', open); toggle?.setAttribute('aria-expanded', open); };

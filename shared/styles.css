@@ -234,9 +234,8 @@ html:not(:has(.catbar)) { scroll-padding-top: var(--hd-h); }
 .allergy { margin: 56px 0 0; padding: 22px 26px; border: 1px dashed rgba(255, 178, 30, .6); border-radius: 18px; font-weight: 600; color: var(--muted); }
 
 /* ---------- Barra inferior móvil ---------- */
-.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; background: rgba(15, 14, 13, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--txt); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
-.tabbar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 62px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: rgba(246, 241, 233, .8); }
-.tabbar a:first-child { background: var(--mus); color: var(--ink); font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 19px; letter-spacing: .06em; flex-direction: row; gap: 8px; }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(15, 14, 13, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--txt); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.tabbar a, .tabbar button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 62px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: rgba(246, 241, 233, .8); }
 .tabbar a[aria-current] { color: var(--mus); }
 .tabbar svg { width: 22px; height: 22px; }
 
@@ -431,7 +430,7 @@ html:not(:has(.catbar)) { scroll-padding-top: var(--hd-h); }
    ========================================================================== */
 .count { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-left: 8px; padding: 0 6px; border-radius: 999px; background: var(--ink); color: var(--mus); font-family: Archivo, system-ui, sans-serif; font-size: 13px; font-weight: 800; }
 .btn-alt .count, .cart-open .count { background: var(--mus); color: var(--ink); }
-.tabbar .count { background: var(--ink); color: var(--mus); margin: 0; min-width: 20px; height: 20px; font-size: 12px; }
+.tabbar .count { position: absolute; top: 5px; left: calc(50% + 6px); margin: 0; min-width: 20px; height: 20px; padding: 0 5px; font-size: 12px; background: var(--mus); color: var(--ink); }
 
 .cartbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 36; background: rgba(15, 14, 13, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); transition: transform .25s; }
 .cartbar.is-empty { transform: translateY(110%); }
@@ -547,6 +546,13 @@ dialog.cart { scroll-padding-bottom: 190px; }
   .chev { width: 34px; height: 34px; }
 }
 .step { scroll-margin-top: calc(var(--hd-h) + 140px); }
+
+/* iOS 26 (WebKit 297779): al cerrar el teclado, lo fijo se queda desplazado hacia arriba. --vv lo pone app.js; 0 si todo va bien */
+.hd, .catbar, .preview, .tabbar, .cartbar, .totalbar { translate: 0 var(--vv, 0px); }
+@media (max-width: 900px) {
+  /* y si aun así la barra flota, que no se vean platos por debajo */
+  .tabbar::after, .totalbar::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 120px; background: #0F0E0D; pointer-events: none; }
+}
 
 /* Cantidad por ingrediente: extra de bacón, doble queso… */
 /* si la tarjeta es estrecha, «− 1 +» baja a su propia línea (flex-wrap) en vez de pisar el nombre y el precio */
