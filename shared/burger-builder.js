@@ -155,7 +155,7 @@
   const etiqueta = (g, n) => {
     const q = qty(g, n);
     if (g === 'incluido') return q ? dato(g, n).badge : `sin ${n.toLowerCase()}`;
-    if (g === 'prote') return q === 0 ? `+${eur(EXTRA_PROTE)}` : puestos('prote')[0] === n && q === 1 ? 'incluida' : `+${eur(EXTRA_PROTE * (puestos('prote')[0] === n ? q - 1 : q))}`;
+    if (g === 'prote') return !unidades('prote') ? 'incluida' : q === 0 ? `+${eur(EXTRA_PROTE)}` : puestos('prote')[0] === n && q === 1 ? 'incluida' : `+${eur(EXTRA_PROTE * (puestos('prote')[0] === n ? q - 1 : q))}`;
     return q ? `+${eur(PRECIO[g] * q)}` : `+${eur(PRECIO[g])}`;
   };
 
