@@ -154,7 +154,7 @@
   const catItems = id => MENU_DATA.find(c => c.id === id)?.items || [];
   const isBurger = i => ['hamburguesas', 'pulled', 'custom'].some(id => catItems(id).includes(i));
   const hasDrink = () => lines().some(([i]) => ['bebidas', 'batidos'].some(id => catItems(id).includes(i)));
-  // Se pregunta una vez por pedido (al vaciarlo se olvida); en el configurador, con cada burger montada
+  // Sale con cada burger. Se recuerda que ya se ofreció para que el carrito no insista con el batido (al vaciarlo se olvida)
   const ASKED = 'manchayna-bebida';
   let asked = false;
   try { asked = !!sessionStorage.getItem(ASKED); } catch {}
@@ -218,7 +218,7 @@
     if (add) {
       if (add.closest('.cart-upsell')) track('Sugerencia añadida', { plato: add.dataset.add });
       cart.set(add.dataset.add, (cart.get(add.dataset.add) || 0) + 1);
-      const offer = drinks.isConnected && !add.closest('dialog.cart') && isBurger(byName(add.dataset.add)) && (builder || !(asked || hasDrink()));
+      const offer = drinks.isConnected && !add.closest('dialog.cart') && isBurger(byName(add.dataset.add));
       if (offer) setAsked(true);
       renderCart(true);
       add.closest('dialog.zoom')?.close(); // la foto tapa la barra del pedido: se cierra para que se vea que se ha añadido
