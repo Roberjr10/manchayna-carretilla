@@ -10,6 +10,7 @@
   // color = capa dibujada en el montaje (mientras no haya fotos recortadas)
   const PROTES = [
     { name: 'Carne de ternera', color: '#6B3A21', kind: 'patty' },
+    { name: 'Carne smash', color: '#4E2614', kind: 'patty' },
     { name: 'Pollo crispy', color: '#C98A2E', kind: 'crispy' },
     { name: 'Pulled pork', color: '#A44F2A', kind: 'shredded' },
     { name: 'Pulled de pollo', color: '#D1A03F', kind: 'shredded' }
