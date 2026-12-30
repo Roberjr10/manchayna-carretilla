@@ -1,0 +1,35 @@
+<main id="main" class="legal-page rv-page">
+  <div class="wrap">
+    <h1 class="anton">Sugerencias</h1>
+    <p class="upd">Esta página solo existe en la copia de revisión. No saldrá en la web final.</p>
+
+    <ol class="rv-steps">
+      <li><b>Comenta sobre la web.</b> En cualquier página, pulsa «Comentar» (a la derecha) y toca lo que quieras cambiar: un texto, una foto, un precio…</li>
+      <li><b>O escríbelo aquí</b>, si es algo general.</li>
+      <li><b>Envíalo.</b> Cuando termines, pulsa «Enviar por WhatsApp» al final de esta página.</li>
+    </ol>
+
+    <h2>Nueva sugerencia</h2>
+    <form class="form rv-form" data-rv-form>
+      <div class="field full"><label for="rv-tema">¿Sobre qué?</label>
+        <select id="rv-tema" name="tema">
+          <option>General</option><option>Carta y precios</option><option>Fotos</option><option>Textos</option><option>Colores y diseño</option>
+          <option>Monta tu burger</option><option>Pedidos y reparto</option><option>Reservas</option><option>Horario y contacto</option><option>Datos legales</option><option>Algo que falta</option>
+        </select></div>
+      <div class="field full"><label for="rv-texto">¿Qué quieres cambiar?</label>
+        <textarea id="rv-texto" name="texto" rows="5" required placeholder="Ejemplo: el lomo ahora cuesta 17,90 €"></textarea></div>
+      <button class="btn btn-alt full" type="submit">Añadir a la lista</button>
+    </form>
+
+    <h2>Tu lista <span data-rv-count></span></h2>
+    <p data-rv-empty>Todavía no hay nada. Lo que comentes en la web aparecerá aquí.</p>
+    <ul class="rv-list" data-rv-list></ul>
+
+    <div class="rv-send" data-rv-send hidden>
+      <p><b>Aún no nos ha llegado.</b> La lista se guarda solo en este móvil u ordenador hasta que la envíes. Si vas a mandar fotos, adjúntalas en el mismo chat.</p>
+      <a class="btn btn-go" target="_blank" rel="noopener" data-rv-wa>Enviar por WhatsApp</a>
+      <button class="btn btn-alt" type="button" data-rv-copy>Copiar la lista</button>
+      <p class="rv-status" role="status" data-rv-status></p>
+    </div>
+  </div>
+</main>
