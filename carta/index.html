@@ -34,6 +34,7 @@
       <a href="../carta/" aria-current="page">Carta</a>
       <a href="../crea-tu-burger/">Monta tu burger</a>
       <a href="../#nosotros">Nosotros</a>
+      <a href="../#reservar">Reservar mesa</a>
       <a href="../#contacto">Dónde estamos</a>
     </nav>
     <span class="pill" data-open>Horario</span>
@@ -193,8 +194,10 @@
     <div class="field full"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" autocomplete="name" required></div>
     <div class="field full"><label for="c-notas">Notas (opcional)</label><textarea id="c-notas" name="notas" placeholder="Sin cebolla, alergias…"></textarea></div>
     <p class="cart-allergy full"><b>¿Alergias o intolerancias?</b> Escríbelas en «Notas» o llámanos al <a data-tel href="#">624 55 26 13</a> antes de enviar el pedido: te decimos qué alérgenos lleva cada plato.</p>
-    <div class="cart-total-row full"><span>Total <small>(IVA incluido)</small></span><b data-cart-total>0,00 €</b></div>
-    <button class="btn btn-go full" type="submit">Enviar pedido por WhatsApp</button>
+    <div class="cart-foot full">
+      <div class="cart-total-row full"><span>Total <small>(IVA incluido)</small></span><b data-cart-total>0,00 €</b></div>
+      <button class="btn btn-go full" type="submit">Enviar pedido por WhatsApp</button>
+    </div>
     <p class="form-note full">Se abrirá WhatsApp con tu pedido ya escrito. Te confirmamos en ese mismo chat.</p>
   </form>
 </dialog>

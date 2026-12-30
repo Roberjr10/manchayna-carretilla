@@ -57,6 +57,7 @@
       <a href="carta/">Carta</a>
       <a href="crea-tu-burger/">Monta tu burger</a>
       <a href="#nosotros">Nosotros</a>
+      <a href="#reservar">Reservar mesa</a>
       <a href="#contacto">Dónde estamos</a>
     </nav>
     <span class="pill" data-open>Horario</span>
@@ -80,6 +81,7 @@
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>
             Escríbenos por WhatsApp
           </a>
+          <a class="btn btn-alt" href="#reservar">Reservar mesa</a>
         </div>
       </div>
       <div class="hero-ph">
@@ -262,7 +264,7 @@
           </div>
         </div>
         <div class="box">
-          <h3>Reserva tu mesa</h3>
+          <h3 id="reservar">Reserva tu mesa</h3>
           <form class="form" data-wa-form="¡Hola Manchayna! Quiero reservar mesa:">
             <div class="field"><label for="r-name">Nombre</label><input id="r-name" name="nombre" autocomplete="name" required></div>
             <div class="field"><label for="r-people">Personas</label><select id="r-people" name="personas" required><option value="">Elige</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8 o más</option></select></div>
@@ -336,8 +338,10 @@
     <div class="field full"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" autocomplete="name" required></div>
     <div class="field full"><label for="c-notas">Notas (opcional)</label><textarea id="c-notas" name="notas" placeholder="Sin cebolla, alergias…"></textarea></div>
     <p class="cart-allergy full"><b>¿Alergias o intolerancias?</b> Escríbelas en «Notas» o llámanos al <a data-tel href="#">624 55 26 13</a> antes de enviar el pedido: te decimos qué alérgenos lleva cada plato.</p>
-    <div class="cart-total-row full"><span>Total <small>(IVA incluido)</small></span><b data-cart-total>0,00 €</b></div>
-    <button class="btn btn-go full" type="submit">Enviar pedido por WhatsApp</button>
+    <div class="cart-foot full">
+      <div class="cart-total-row full"><span>Total <small>(IVA incluido)</small></span><b data-cart-total>0,00 €</b></div>
+      <button class="btn btn-go full" type="submit">Enviar pedido por WhatsApp</button>
+    </div>
     <p class="form-note full">Se abrirá WhatsApp con tu pedido ya escrito. Te confirmamos en ese mismo chat.</p>
   </form>
 </dialog>

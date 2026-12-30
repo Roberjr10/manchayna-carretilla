@@ -31,7 +31,7 @@
     const badges = (i.tags || []).filter(t => TAGS[t]).map(t => `<span class="badge b-${t}">${TAGS[t]}</span>`).join('');
     const origin = showOrigin && i.origin ? `<span class="origin">${i.origin}</span>` : '';
     const action = cartMode
-      ? `<button class="add" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+<span class="add-txt">Añadir</span></button>`
+      ? `<span class="buy"><button class="less" type="button" data-dec="${esc(i.name)}" aria-label="Quitar un ${esc(i.name)}">−</button><b></b><button class="add" type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+<span class="add-txt">Añadir</span></button></span>`
       : `<a class="add" data-wa="${esc(i.name)}" href="#" aria-label="Pedir ${esc(i.name)} por WhatsApp">Pedir</a>`;
     return `<article class="item${i.image ? ' has-img' : ''}" data-name="${esc(i.name)}" data-tags="${(i.tags || []).join(' ')}">
       ${i.image ? `<div class="item-img"><img src="${i.image}" alt="${esc(i.name)}" loading="lazy"></div>` : ''}
@@ -158,6 +158,11 @@
     $$('[data-cart-total]').forEach(n => { n.textContent = eur(total()); });
     $$('[data-cart-summary]').forEach(n => { n.textContent = count ? lines().map(([i, q]) => `${q}× ${i.name}`).join(', ') : 'Añade platos con el botón +'; });
     $$('[data-cart-bar]').forEach(n => n.classList.toggle('is-empty', !count));
+    $$('.buy').forEach(n => { // cuántos llevas, en cada plato
+      const q = cart.get(n.lastElementChild.dataset.add);
+      n.classList.toggle('on', !!q);
+      n.querySelector('b').textContent = q || '';
+    });
     $$('[data-cart-list]').forEach(list => {
       list.innerHTML = count ? lines().map(([i, q]) => `
         <li><span class="l-name">${esc(i.name)}${i.custom ? `<small>${esc(i.desc)}</small>` : ""}</span>
@@ -185,11 +190,13 @@
     if (add) {
       if (add.closest('.cart-upsell')) track('Sugerencia añadida', { plato: add.dataset.add });
       cart.set(add.dataset.add, (cart.get(add.dataset.add) || 0) + 1); renderCart(true);
+      add.closest('dialog.zoom')?.close(); // la foto tapa la barra del pedido: se cierra para que se vea que se ha añadido
     }
     if (dec) {
       const q = cart.get(dec.dataset.dec) - 1;
       q > 0 ? cart.set(dec.dataset.dec, q) : cart.delete(dec.dataset.dec);
       renderCart();
+      if (!(q > 0)) dec.closest('.buy')?.lastElementChild.focus({ preventScroll: true }); // el «−» desaparece: no perder el foco
     }
     if (e.target.closest('[data-cart-open]')) document.getElementById('cart')?.showModal();
     if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
@@ -233,6 +240,7 @@
       form.closest('dialog').querySelector('[data-sent]')?.remove();
       form.closest('dialog').querySelector('.cart-head').after(sent);
       renderCart();
+      form.closest('dialog').scrollTop = 0; // en móvil la hoja está abajo del todo: que se vea la confirmación
     }
     if (form.matches('[data-wa-form]')) {
       e.preventDefault();
