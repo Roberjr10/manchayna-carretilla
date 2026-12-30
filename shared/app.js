@@ -2,6 +2,8 @@
    Todo se activa con atributos data-* en el HTML; si un atributo no está, esa parte no hace nada. */
 (() => {
   const M = window.MANCHAYNA;
+  // Chrome en iPhone: al encoger su barra desplaza todo lo fijo (WebKit 297779). Con esta clase desliza <body> y la barra no se encoge
+  if (/CriOS/.test(navigator.userAgent)) document.documentElement.classList.add('crios');
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const num = p => parseFloat(p.replace(/[^\d,]/g, '').replace(',', '.'));
   const eur = n => n.toFixed(2).replace('.', ',') + ' €';
@@ -129,24 +131,6 @@
   $$('[data-today]').forEach(el => {
     el.textContent = openDay ? `Hoy: ${M.slots.map(([a, b]) => `${hh(a)}–${hh(b)}`).join(' y ')}` : 'Hoy cerrado · abrimos de miércoles a domingo';
   });
-
-  /* ---------- iOS 26: barras fijas desplazadas tras cerrar el teclado (WebKit 297779) ---------- */
-  const vv = window.visualViewport;
-  if (vv) {
-    let t;
-    const fixBars = () => {
-      clearTimeout(t);
-      t = setTimeout(() => { // con la página quieta, para que no tiemble al deslizar
-        const typing = document.activeElement?.matches('input, textarea, select');
-        const zoomed = Math.abs(vv.scale - 1) > .01;
-        document.documentElement.style.setProperty('--vv', (typing || zoomed ? 0 : Math.max(0, vv.offsetTop)) + 'px');
-      }, 150);
-    };
-    vv.addEventListener('resize', fixBars);
-    vv.addEventListener('scroll', fixBars);
-    addEventListener('scroll', fixBars, { passive: true });
-    addEventListener('focusout', fixBars);
-  }
 
   /* ---------- Menú móvil ---------- */
   const toggle = document.querySelector('[data-nav-toggle]');

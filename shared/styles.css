@@ -547,12 +547,11 @@ dialog.cart { scroll-padding-bottom: 190px; }
 }
 .step { scroll-margin-top: calc(var(--hd-h) + 140px); }
 
-/* iOS 26 (WebKit 297779): al cerrar el teclado, lo fijo se queda desplazado hacia arriba. --vv lo pone app.js; 0 si todo va bien */
-.hd, .catbar, .preview, .tabbar, .cartbar, .totalbar { translate: 0 var(--vv, 0px); }
-@media (max-width: 900px) {
-  /* y si aun así la barra flota, que no se vean platos por debajo */
-  .tabbar::after, .totalbar::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 120px; background: #0F0E0D; pointer-events: none; }
-}
+/* Chrome en iPhone (clase puesta en app.js): desliza <body>, no el documento */
+.crios, .crios body { height: 100%; }
+.crios { overflow: hidden; }
+.crios body { overflow: hidden auto; scroll-behavior: smooth; scroll-padding-top: 150px; }
+.crios:not(:has(.catbar)) body { scroll-padding-top: var(--hd-h); }
 
 /* Cantidad por ingrediente: extra de bacón, doble queso… */
 /* si la tarjeta es estrecha, «− 1 +» baja a su propia línea (flex-wrap) en vez de pisar el nombre y el precio */
