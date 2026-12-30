@@ -92,6 +92,16 @@ window.MENU_DATA = [
     ]
   },
   {
+    // PROVISIONAL (30/12/2026): 2 € cada una hasta tener la lista y los precios reales del local
+    id: 'bebidas',
+    name: 'Bebidas',
+    items: [
+      { name: 'Refresco', desc: 'Dinos cuál quieres en «Notas».', price: '2,00€' },
+      { name: 'Agua', desc: 'Agua mineral.', price: '2,00€' },
+      { name: 'Cerveza', desc: 'Solo para mayores de 18 años.', price: '2,00€' }
+    ]
+  },
+  {
     id: 'batidos',
     name: 'Batidos',
     note: 'Todos los batidos se preparan con agua. Añade leche por 0,50€.',

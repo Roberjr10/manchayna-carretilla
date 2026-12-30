@@ -174,7 +174,7 @@
     });
     // Sugerencia: si falta un entrante o un batido, se ofrece el primero de esa categoría
     const cat = id => MENU_DATA.find(c => c.id === id)?.items || [];
-    const sug = count ? ['entrantes', 'batidos'].filter(id => !(id === 'batidos' && 'drinksAsked' in body.dataset) && !lines().some(([i]) => cat(id).includes(i))).map(id => cat(id)[0]).filter(Boolean) : [];
+    const sug = count ? ['entrantes', 'batidos'].filter(id => !(id === 'batidos' && ('drinksAsked' in body.dataset || lines().some(([i]) => cat('bebidas').includes(i)))) && !lines().some(([i]) => cat(id).includes(i))).map(id => cat(id)[0]).filter(Boolean) : [];
     $$('[data-cart-list]').forEach(list => {
       let box = list.nextElementSibling?.matches('.cart-upsell') ? list.nextElementSibling : null;
       if (!sug.length) return box?.remove();
