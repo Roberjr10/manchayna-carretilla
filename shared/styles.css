@@ -140,7 +140,7 @@ html:not(:has(.catbar)) { scroll-padding-top: var(--hd-h); }
 .buy.on .add { min-width: 44px; padding: 8px 12px; }
 .featured.four .buy.on .add-txt { display: none; }
 /* el + de Anton sale diminuto cuando va solo */
-.menu .add, .zoom .add, .drinks .add, .featured.four .buy.on .add { font: 700 24px/1 Archivo, Arial, sans-serif; }
+.menu .add, .zoom .add, .drinks .add, .cart-upsell .add, .featured.four .buy.on .add { font: 700 24px/1 Archivo, Arial, sans-serif; }
 
 /* Promo del jueves */
 .promo { background: var(--red); color: #1B0A06; position: relative; overflow: hidden; }
@@ -509,11 +509,22 @@ html:has(dialog[open]), .crios:has(dialog[open]) body { overflow: hidden; }
 dialog.cart { overscroll-behavior: contain; }
 .totalbar .hint b { font: inherit; font-weight: 700; letter-spacing: 0; text-shadow: none; color: #9BDD5E; }
 .totalbar .hint a { display: inline-block; padding: 12px 0; margin: -12px 0; color: var(--mus); text-decoration: underline; text-underline-offset: 3px; }
-.cart-upsell { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; padding: 12px 0; border-block: 1px dashed var(--line); }
-.cart-upsell p { width: 100%; margin: 0; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.cart-upsell button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--txt); font: inherit; font-size: 14px; cursor: pointer; }
-.cart-upsell button:hover { border-color: var(--amber); }
-.cart-upsell b { margin-left: 4px; color: var(--amber); }
+.cart-upsell { margin: 0 0 16px; padding: 12px 0; border-block: 1px dashed var(--line); }
+/* entrantes: se deslizan de lado; se ve media tarjeta para que se note que hay más */
+.cart-upsell ul { display: flex; gap: 10px; margin: 10px 0 0; padding-bottom: 10px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; }
+.cart-upsell li { flex: 0 0 156px; display: flex; flex-direction: column; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); scroll-snap-align: start; }
+.cart-upsell li img, .cart-upsell li p { height: 92px; border-radius: 8px; }
+.cart-upsell li img { width: 100%; object-fit: cover; }
+.cart-upsell li p { margin: 0; overflow: hidden; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.cart-upsell li > span { flex: 1; font-size: 14px; font-weight: 700; line-height: 1.25; }
+.cart-upsell li div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.cart-upsell .buy.on { width: 100%; justify-content: space-between; } /* el + se queda en su sitio */
+.cart-upsell .price { font-size: 21px; font-style: normal; }
+.cart-upsell .add { padding: 8px 12px; min-width: 44px; }
+.cart-upsell > p { margin: 0; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.upsell-shake { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--txt); font: inherit; font-size: 14px; cursor: pointer; }
+.upsell-shake:hover { border-color: var(--amber); }
+.upsell-shake b { margin-left: 4px; color: var(--amber); }
 @media (max-width: 900px) {
   /* enlaces de pie y contacto: zona de toque cómoda */
   .ft a, .info-list a { display: inline-block; padding: 10px 0; }

@@ -165,8 +165,9 @@
     : '<button class="btn btn-alt" type="button" data-close data-keep>Seguir pidiendo</button>';
   const drinks = document.createElement('dialog');
   if (body.dataset.mode === 'cart') {
+    const buy = i => `<span class="buy"><button class="less" type="button" data-dec="${esc(i.name)}" aria-label="Quitar un ${esc(i.name)}">−</button><b aria-live="polite"></b><button class="add" type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+</button></span>`;
     const row = i => `<li><span>${esc(i.name)}</span><i class="price">${eur(num(i.price))}</i>
-      <span class="buy"><button class="less" type="button" data-dec="${esc(i.name)}" aria-label="Quitar un ${esc(i.name)}">−</button><b aria-live="polite"></b><button class="add" type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+</button></span></li>`;
+      ${buy(i)}</li>`;
     drinks.className = 'cart drinks';
     drinks.setAttribute('aria-labelledby', 'h-bebida');
     drinks.innerHTML = `<div class="cart-head"><h2 class="anton" id="h-bebida">¿Algo para beber?</h2><button class="cart-x" type="button" data-close aria-label="Cerrar">×</button></div>
@@ -175,7 +176,13 @@
         <li class="drinks-more"><details><summary>¿Prefieres un batido?</summary><ul>${catItems('batidos').map(row).join('')}<li class="drinks-note">Los batidos van con agua. ¿Con leche? +0,50 €: dínoslo en «Notas».</li></ul></details></li></ul>
       <div class="drinks-foot">${keepBtn}<button class="btn btn-go" type="button" data-cart-open>Ver mi pedido</button></div>`;
     body.append(drinks);
-    document.querySelector('#cart .cart-list').insertAdjacentHTML('afterend', `<div class="cart-keep">${keepBtn}</div>`);
+    document.querySelector('#cart .cart-list').insertAdjacentHTML('afterend', `<div class="cart-upsell" hidden><p id="h-completas">¿Lo completas?</p>
+      <ul aria-labelledby="h-completas">${catItems('entrantes').map(i => `<li>
+        ${i.image ? `<img src="${esc(i.image)}" alt="" loading="lazy" decoding="async">` : `<p>${esc(i.desc)}</p>`}
+        <span>${esc(i.name)}</span>
+        <div><i class="price">${eur(num(i.price))}</i>${buy(i)}</div></li>`).join('')}</ul>
+      ${catItems('batidos').slice(0, 1).map(i => `<button class="upsell-shake" type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+ ${esc(i.name)} <b>${eur(num(i.price))}</b></button>`).join('')}
+    </div><div class="cart-keep">${keepBtn}</div>`);
   }
 
   /* ---------- Reparto: pueblo, envío y pedido mínimo ---------- */
@@ -222,15 +229,9 @@
           <span class="l-price">${eur(num(i.price) * q)}</span></li>`).join('')
         : '<li class="empty">Tu pedido está vacío. Añade algo de la carta.</li>';
     });
-    // Sugerencia: si falta un entrante o un batido, se ofrece el primero de esa categoría
-    const sug = count ? ['entrantes', 'batidos'].filter(id => !(id === 'batidos' && (asked || hasDrink())) && !lines().some(([i]) => catItems(id).includes(i))).map(id => catItems(id)[0]).filter(Boolean) : [];
-    $$('[data-cart-list]').forEach(list => {
-      let box = list.nextElementSibling?.matches('.cart-upsell') ? list.nextElementSibling : null;
-      if (!sug.length) return box?.remove();
-      if (!box) { box = document.createElement('div'); box.className = 'cart-upsell'; list.after(box); }
-      box.innerHTML = '<p>¿Lo completas?</p>' + sug.map(i =>
-        `<button type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+ ${esc(i.name)} <b>${eur(num(i.price))}</b></button>`).join('');
-    });
+    // «¿Lo completas?»: los entrantes siempre; el batido, solo si aún no se ha ofrecido ni pedido bebida
+    $$('.cart-upsell').forEach(n => { n.hidden = !count; });
+    $$('.upsell-shake').forEach(n => { n.hidden = asked || hasDrink(); });
     $$('.cart-keep [data-keep]').forEach(b => { b.textContent = count ? 'Seguir pidiendo' : 'Ver la carta'; });
     $$('[data-order]').forEach(f => { f.hidden = !count; }); // sin platos no hay nada que rellenar
     renderDelivery();
@@ -243,6 +244,7 @@
   document.addEventListener('click', e => {
     const add = e.target.closest('[data-add]');
     const dec = e.target.closest('[data-dec]');
+    const rail = e.target.closest('.cart-upsell ul'), railY = rail?.getBoundingClientRect().bottom;
     if (add) {
       if (add.closest('.cart-upsell')) track('Sugerencia añadida', { plato: add.dataset.add });
       cart.set(add.dataset.add, (cart.get(add.dataset.add) || 0) + 1);
@@ -258,6 +260,8 @@
       renderCart();
       if (!(q > 0)) dec.closest('.buy')?.lastElementChild.focus({ preventScroll: true }); // el «−» desaparece: no perder el foco
     }
+    // la lista de arriba crece o mengua: se compensa para que el botón no se mueva bajo el dedo
+    if (rail) rail.closest('dialog').scrollTop += rail.getBoundingClientRect().bottom - railY;
     if (e.target.closest('[data-cart-open]')) {
       e.target.closest('dialog')?.close(); // de la ventana de bebidas se pasa al pedido, sin apilar ventanas
       document.getElementById('cart')?.showModal();
