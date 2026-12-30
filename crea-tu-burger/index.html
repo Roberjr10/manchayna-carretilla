@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="../shared/img/icon.png">
 <link rel="preload" href="../shared/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../shared/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shared/base.css?v=202612301138">
-<link rel="stylesheet" href="../shared/styles.css?v=202612301138">
+<link rel="stylesheet" href="../shared/base.css?v=202612301158">
+<link rel="stylesheet" href="../shared/styles.css?v=202612301158">
 </head>
 <body class="builder-page" data-mode="cart">
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -166,12 +166,17 @@
     <div class="field full"><label for="c-entrega">Entrega</label>
       <select id="c-entrega" name="entrega"><option>Recoger en el local</option><option>A domicilio</option></select>
     </div>
+    <div class="field full" data-address hidden><label for="c-pueblo">Pueblo</label>
+      <select id="c-pueblo" name="pueblo" data-towns><option value="">Elige tu pueblo</option></select>
+    </div>
     <div class="field full" data-address hidden><label for="c-dir">Dirección</label><input id="c-dir" name="direccion" autocomplete="street-address" placeholder="Calle, número, piso">
-      <p class="form-note">Te confirmamos la zona de reparto y el coste del envío por WhatsApp.</p></div>
+      <p class="form-note" data-min-note></p></div>
     <div class="field full"><label for="c-nombre">Nombre</label><input id="c-nombre" name="nombre" autocomplete="name" required></div>
     <div class="field full"><label for="c-notas">Notas (opcional)</label><textarea id="c-notas" name="notas" placeholder="Sin cebolla, alergias…"></textarea></div>
     <p class="cart-allergy full"><b>¿Alergias o intolerancias?</b> Escríbelas en «Notas» o llámanos al <a data-tel href="#">624 55 26 13</a> antes de enviar el pedido: te decimos qué alérgenos lleva cada plato.</p>
     <div class="cart-foot full">
+      <p class="cart-min" data-min-warn role="status" hidden></p>
+      <p class="cart-ship" data-ship hidden></p>
       <div class="cart-total-row full"><span>Total <small>(IVA incluido)</small></span><b data-cart-total>0,00 €</b></div>
       <button class="btn btn-go full" type="submit">Enviar pedido por WhatsApp</button>
     </div>
@@ -179,9 +184,9 @@
   </form>
 </dialog>
 
-<script src="../shared/menu-data.js?v=202612301138"></script>
-<script src="../shared/custom-burgers.js?v=202612301138"></script>
-<script src="../shared/app.js?v=202612301138"></script>
-<script src="../shared/burger-builder.js?v=202612301138"></script>
+<script src="../shared/menu-data.js?v=202612301158"></script>
+<script src="../shared/custom-burgers.js?v=202612301158"></script>
+<script src="../shared/app.js?v=202612301158"></script>
+<script src="../shared/burger-builder.js?v=202612301158"></script>
 </body>
 </html>

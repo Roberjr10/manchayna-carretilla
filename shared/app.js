@@ -178,6 +178,27 @@
     document.querySelector('#cart .cart-list').insertAdjacentHTML('afterend', `<div class="cart-keep">${keepBtn}</div>`);
   }
 
+  /* ---------- Reparto: pueblo, envío y pedido mínimo ---------- */
+  const { min: minHome, towns } = M.delivery;
+  $$('[data-towns]').forEach(s => s.insertAdjacentHTML('beforeend', Object.entries(towns).map(([t, p]) =>
+    `<option value="${esc(t)}">${esc(t)} · envío ${eur(p)}</option>`).join('')));
+  $$('[data-min-note]').forEach(n => { n.textContent = `Pedido mínimo a domicilio: ${minHome} €, sin contar el envío.`; });
+  const isHome = form => form.elements.entrega.value === 'A domicilio';
+  const shipping = form => isHome(form) ? towns[form.elements.pueblo.value] || 0 : 0;
+  const missing = form => isHome(form) ? Math.max(0, Math.round((minHome - total()) * 100) / 100) : 0;
+  const renderDelivery = () => $$('[data-order]').forEach(form => {
+    const home = isHome(form), ship = shipping(form), lack = missing(form);
+    form.querySelectorAll('[data-address]').forEach(d => { d.hidden = !home; });
+    form.elements.direccion.required = form.elements.pueblo.required = home;
+    const s = form.querySelector('[data-ship]'), w = form.querySelector('[data-min-warn]');
+    s.hidden = !ship;
+    s.innerHTML = ship ? `<span>Envío a ${esc(form.elements.pueblo.value)}</span><b>${eur(ship)}</b>` : '';
+    w.hidden = !lack;
+    w.textContent = lack ? `Pedido mínimo a domicilio: ${minHome} €. Te faltan ${eur(lack)}.` : '';
+    form.querySelector('[data-cart-total]').textContent = eur(total() + ship);
+    form.querySelector('[type=submit]').disabled = lack > 0;
+  });
+
   function renderCart(bump) {
     try { sessionStorage.setItem('manchayna-cart', JSON.stringify([...cart])); } catch {}
     const count = lines().reduce((a, [, q]) => a + q, 0);
@@ -212,6 +233,7 @@
     });
     $$('.cart-keep [data-keep]').forEach(b => { b.textContent = count ? 'Seguir pidiendo' : 'Ver la carta'; });
     $$('[data-order]').forEach(f => { f.hidden = !count; }); // sin platos no hay nada que rellenar
+    renderDelivery();
     if (count) $$('[data-sent]').forEach(n => n.remove()); // nuevo pedido: fuera la confirmación anterior
   }
 
@@ -244,30 +266,27 @@
     if (e.target.tagName === 'DIALOG') e.target.close(); // clic en el fondo
   });
 
-  // Mostrar la dirección solo si es a domicilio
-  $$('[data-order]').forEach(form => form.addEventListener('change', () => {
-    const home = form.elements.entrega.value === 'A domicilio';
-    form.querySelector('[data-address]').hidden = !home;
-    form.elements.direccion.required = home;
-  }));
+  $$('[data-order]').forEach(form => form.addEventListener('change', renderDelivery));
 
   document.addEventListener('submit', e => {
     const form = e.target;
     if (form.matches('[data-order]')) {
       e.preventDefault();
-      const f = form.elements;
+      if (missing(form)) return;
+      const f = form.elements, home = isHome(form), ship = shipping(form);
       const msg = [
         '¡Hola Manchayna! Quiero hacer este pedido:',
         ...lines().map(([i, q]) => `• ${q} × ${i.name} (${eur(num(i.price) * q)})${i.custom ? `
    ${i.desc}` : ""}`),
-        '', `Total: ${eur(total())}`,
+        ...(home ? [`Subtotal: ${eur(total())}`, `Envío a ${f.pueblo.value}: ${eur(ship)}`] : []),
+        `Total: ${eur(total() + ship)}`,
         `Entrega: ${f.entrega.value}`,
-        f.entrega.value === 'A domicilio' ? `Dirección: ${f.direccion.value}` : '',
+        home ? `Dirección: ${f.direccion.value}, ${f.pueblo.value}` : '',
         `Nombre: ${f.nombre.value}`,
         f.notas.value ? `Notas: ${f.notas.value}` : ''
       ].filter(Boolean).join('\n');
       window.open(wa(msg), '_blank', 'noopener');
-      track('Pedido enviado', { total: Math.round(total()), entrega: f.entrega.value });
+      track('Pedido enviado', { total: Math.round(total() + ship), entrega: f.entrega.value });
       // Vaciar para evitar pedidos repetidos; el enlace guarda el mensaje por si WhatsApp no se abrió
       cart.clear();
       form.reset();
