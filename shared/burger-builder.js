@@ -254,6 +254,17 @@
 
   const render = () => { renderStack(); renderSummary(); };
 
+  /* ---------- Ventana de bebidas ---------- */
+  // «bebidas» no existe aún en la carta: al crearla en menu-data.js (id: 'bebidas') sale aquí sola
+  const bebidas = ['bebidas', 'batidos'].map(id => window.MENU_DATA.find(c => c.id === id)).filter(c => c?.items.length);
+  const ventana = document.getElementById('bebida');
+  $('[data-drinks]').innerHTML = bebidas.map(c => c.items.map(i => `
+    <li><span>${esc(i.name)}</span><i class="price">${esc(i.price.replace('€', ' €'))}</i>
+      <span class="buy"><button class="less" type="button" data-dec="${esc(i.name)}" aria-label="Quitar un ${esc(i.name)}">−</button><b></b><button class="add" type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+</button></span></li>`).join('')
+    + (c.id === 'batidos' ? '<li class="drinks-note">Los batidos van con agua. ¿Con leche? +0,50 €: dínoslo en «Notas».</li>' : '')).join('');
+  const textoBoton = () => { $('[data-drinks-ok]').textContent = $('.buy.on', ventana) ? 'Listo, ver mi pedido' : 'Sin bebida, gracias'; };
+  ventana.addEventListener('close', () => document.getElementById('cart')?.showModal()); // también con Esc o tocando fuera
+
   // La burger montada entra en el carrito como un plato más
   function addToCart() {
     const desc = [
@@ -264,13 +275,17 @@
     ].filter(Boolean).join('. ') + '.';
     const name = window.addCustomBurger({ desc, price: eur(total()) });
     // el carrito de app.js escucha los clics en [data-add]
+    if (bebidas.length) document.body.dataset.drinksAsked = ''; // el carrito ya no vuelve a sugerir batido
     const ghost = document.createElement('button');
     ghost.dataset.add = name;
     ghost.hidden = true;
     document.body.append(ghost);
     ghost.click();
     ghost.remove();
-    document.getElementById('cart')?.showModal();
+    if (!bebidas.length) return document.getElementById('cart')?.showModal();
+    textoBoton();
+    ventana.showModal();
+    ventana.scrollTop = 0;
   }
 
   // deja el configurador como al entrar: con lechuga y tomate puestos
@@ -291,6 +306,7 @@
   }
 
   document.addEventListener('click', e => {
+    if (e.target.closest('[data-drinks]')) return textoBoton(); // sumar y restar lo hace app.js
     const opt = e.target.closest('[data-opt]');
     if (opt) {
       const g = opt.dataset.opt, n = opt.dataset.name;

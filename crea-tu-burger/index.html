@@ -155,6 +155,17 @@
 
 <!-- CARRITO (aquí la barra de total hace de carrito) -->
 
+<!-- BEBIDA: sale al añadir la burger; al cerrarla se abre el pedido -->
+<dialog id="bebida" class="cart drinks" aria-labelledby="h-bebida">
+  <div class="cart-head">
+    <h2 class="anton" id="h-bebida">¿Algo para beber?</h2>
+    <button class="cart-x" type="button" data-close aria-label="Cerrar y ver el pedido">×</button>
+  </div>
+  <p class="drinks-lead"><b>Tu burger ya está en el pedido</b>, con sus patatas incluidas.</p>
+  <ul class="drinks-list" data-drinks></ul>
+  <button class="btn btn-go" type="button" data-close data-drinks-ok>Sin bebida, gracias</button>
+</dialog>
+
 <dialog id="cart" class="cart" aria-label="Tu pedido">
   <div class="cart-head">
     <h2 class="anton">Tu pedido</h2>

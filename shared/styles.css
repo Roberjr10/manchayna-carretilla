@@ -140,7 +140,7 @@ html:not(:has(.catbar)) { scroll-padding-top: var(--hd-h); }
 .buy.on .add { min-width: 44px; padding: 8px 12px; }
 .featured.four .buy.on .add-txt { display: none; }
 /* el + de Anton sale diminuto cuando va solo */
-.menu .add, .zoom .add, .featured.four .buy.on .add { font: 700 24px/1 Archivo, Arial, sans-serif; }
+.menu .add, .zoom .add, .drinks .add, .featured.four .buy.on .add { font: 700 24px/1 Archivo, Arial, sans-serif; }
 
 /* Promo del jueves */
 .promo { background: var(--red); color: #1B0A06; position: relative; overflow: hidden; }
@@ -484,6 +484,16 @@ dialog.cart { scroll-padding-bottom: 190px; }
 .cart-sent { margin-bottom: 14px; padding: 12px 14px; border: 1px solid rgba(37, 211, 102, .55); border-radius: 12px; background: rgba(37, 211, 102, .1); font-size: 14px; line-height: 1.45; }
 .cart-sent b { display: block; color: #25D366; }
 .cart-sent a { display: inline-block; margin-top: 6px; text-decoration: underline; text-underline-offset: 3px; }
+/* Ventana de bebidas del configurador (hereda de dialog.cart) */
+.drinks[open] { animation: sheet .28s cubic-bezier(.2, .8, .2, 1); }
+@keyframes sheet { from { transform: translateY(40px); opacity: 0; } }
+.drinks-lead { color: var(--muted); margin-bottom: 10px; }
+.drinks-lead b { color: var(--txt); }
+.drinks-list li { display: flex; align-items: center; gap: 12px; min-height: 60px; border-top: 1px solid var(--line); font-weight: 600; }
+.drinks-list li > span:first-child { flex: 1; }
+.drinks-list .price { font-size: 22px; font-style: normal; }
+.drinks-list .drinks-note { min-height: 0; padding: 12px 0 16px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.drinks > .btn { width: 100%; position: sticky; bottom: 0; }
 .cart-upsell { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; padding: 12px 0; border-block: 1px dashed var(--line); }
 .cart-upsell p { width: 100%; margin: 0; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .cart-upsell button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--txt); font: inherit; font-size: 14px; cursor: pointer; }
