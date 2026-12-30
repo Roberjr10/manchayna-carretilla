@@ -11,7 +11,17 @@
 .rv-quote { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid #7DD3FC; background: var(--bg); font-size: 14px; overflow-wrap: anywhere; }
 .rv-dialog form { display: grid; gap: 14px; }
 .rv-dialog form .btn, .rv-send .btn, .rv-form .btn { width: 100%; }
-.rv-page a.btn { text-decoration: none; color: var(--ink); }
+/* texto añadido por el dueño, a la vista en su sitio */
+.rv-new::after { content: attr(data-rv-new) !important; position: static !important; display: block !important; width: auto !important; height: auto !important; margin-top: 8px; padding: 8px 10px; border: 2px dashed #7DD3FC; border-radius: 8px; background: rgba(125, 211, 252, .12); color: #F6F1E9; font: 600 15px/1.4 Archivo, Arial, sans-serif; text-transform: none; letter-spacing: 0; text-shadow: none; white-space: pre-wrap; }
+.rv-types { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.rv-types legend { position: absolute; clip-path: inset(50%); }
+.rv-types label { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; cursor: pointer; }
+.rv-types label:has(:checked) { border-color: #7DD3FC; background: rgba(125, 211, 252, .12); }
+.rv-types input { width: 18px; height: 18px; accent-color: #7DD3FC; }
+.rv-dialog [hidden] { display: none; }
+.rv-dialog input[type=file], .rv-form input[type=file] { width: 100%; padding: 12px; color: var(--txt); font: inherit; font-size: 14px; }
+.rv-list img { max-width: 220px; max-height: 180px; border-radius: 10px; object-fit: contain; }
+.legal-page .rv-old { margin: 0; color: var(--muted); font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .rv-steps { counter-reset: p; display: grid; gap: 12px; margin: 20px 0; padding: 0; list-style: none; }
 .rv-steps li { counter-increment: p; padding-left: 44px; }
 .legal-page .rv-steps li::before { content: counter(p); top: 0; width: 30px; height: 30px; display: grid; place-items: center; background: #7DD3FC; color: #0B1D26; font-weight: 800; }
