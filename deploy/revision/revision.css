@@ -10,7 +10,7 @@
 .rv-done { outline: 2px dashed #7DD3FC !important; outline-offset: 2px; }
 .rv-quote { margin: 0 0 12px; padding: 10px 12px; border-left: 3px solid #7DD3FC; background: var(--bg); font-size: 14px; overflow-wrap: anywhere; }
 .rv-dialog form { display: grid; gap: 14px; }
-.rv-dialog form .btn, .rv-send .btn, .rv-form .btn { width: 100%; }
+.rv-dialog form .btn, .rv-form .btn { width: 100%; }
 /* texto añadido por el dueño, a la vista en su sitio */
 .rv-new::after { content: attr(data-rv-new) !important; position: static !important; display: block !important; width: auto !important; height: auto !important; margin-top: 8px; padding: 8px 10px; border: 2px dashed #7DD3FC; border-radius: 8px; background: rgba(125, 211, 252, .12); color: #F6F1E9; font: 600 15px/1.4 Archivo, Arial, sans-serif; text-transform: none; letter-spacing: 0; text-shadow: none; white-space: pre-wrap; }
 .rv-types { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
@@ -29,14 +29,18 @@
 .legal-page .rv-list li { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 .legal-page .rv-list li::before { content: none; }
 .rv-list b { overflow-wrap: anywhere; font-size: 14px; }
-.rv-list div { display: flex; justify-content: space-between; gap: 12px; }
-.rv-list div a, .rv-list div button { min-height: 44px; padding: 10px 4px; border: 0; background: none; color: #7DD3FC; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.rv-list div button { margin-left: auto; color: #FF8A80; }
-.rv-send { display: grid; gap: 12px; margin-top: 24px; padding: 18px; border: 1px solid #7DD3FC; border-radius: 16px; }
-.rv-send[hidden] { display: none; }
-.rv-send p { margin: 0; }
-.rv-status:empty { display: none; }
-/* la opción de más no cabe en la cabecera: se compacta */
+.rv-list li > div { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.rv-list li > div a, .rv-list li > div button { min-height: 44px; padding: 10px 4px; border: 0; background: none; color: #7DD3FC; font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.rv-list li > div .rv-del { color: #FF8A80; }
+.rv-list small { color: #7DD3FC; font-size: 13px; font-weight: 700; }
+.legal-page .rv-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.legal-page .rv-resp { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--bg); white-space: pre-wrap; overflow-wrap: anywhere; }
+.rv-resp small { display: block; }
+.rv-list .rv-ok { opacity: .65; }
+.rv-list form { display: grid; gap: 8px; }
+.rv-list form[hidden] { display: none; }
+.rv-list form > button { min-height: 44px; border: 1px solid #7DD3FC; border-radius: 10px; background: #7DD3FC; color: #0B1D26; font: 700 15px Archivo, Arial, sans-serif; cursor: pointer; }
+.rv-list form > button + button { background: none; color: #7DD3FC; }
 @media (min-width: 901px) { .site-nav { gap: 13px; font-size: 14px; } .hd .pill .more { display: none; } }
 @media (min-width: 901px) and (max-width: 1010px) { .hd .pill { display: none; } }
 @media (min-width: 901px) { .rv-bar { top: auto; bottom: 96px; } } /* que no tape el menú */

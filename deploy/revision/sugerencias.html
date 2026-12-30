@@ -1,12 +1,12 @@
 <main id="main" class="legal-page rv-page">
   <div class="wrap">
     <h1 class="anton">Sugerencias</h1>
-    <p class="upd">Esta copia es para ti, el dueño de Manchayna: revisa la web y cambia lo que quieras. Los comensales usarán la web normal, sin esta página ni el botón «Editar».</p>
+    <p class="upd">Aquí hablamos de la web el dueño de Manchayna y quien la hace. Lo que escribes se guarda solo y el otro lo ve en esta misma página. Los comensales no la verán.</p>
 
     <ol class="rv-steps">
-      <li><b>Cambia la web.</b> En cualquier página, pulsa «Editar» (a la derecha) y toca un texto o una foto. Escribe el texto nuevo o elige tu foto: lo verás puesto al momento, solo en este aparato.</li>
+      <li><b>Cambia la web.</b> En cualquier página, pulsa «Editar» (a la derecha) y toca un texto o una foto. Escribe el texto nuevo o elige tu foto: queda puesto al momento, para que lo veamos los dos.</li>
       <li><b>Di qué no te gusta.</b> Escribe aquí abajo lo que falla o lo que echas de menos, por ejemplo en «Monta tu burger».</li>
-      <li><b>Envíalo.</b> Cuando termines, pulsa «Enviar la revisión» al final de esta página.</li>
+      <li><b>Ya está.</b> No hay que enviar nada. Las respuestas aparecen abajo, en cada punto.</li>
     </ol>
 
     <h2>Nueva sugerencia</h2>
@@ -19,18 +19,11 @@
       <div class="field full"><label for="rv-texto">¿Qué está mal o qué cambiarías?</label>
         <textarea id="rv-texto" name="texto" rows="5" required placeholder="Ejemplo: en «Monta tu burger» faltan salsas y sobra…"></textarea></div>
       <div class="field full"><label for="rv-foto">Foto (opcional)</label><input id="rv-foto" name="foto" type="file" accept="image/*"></div>
-      <button class="btn btn-alt full" type="submit">Añadir a la lista</button>
+      <button class="btn btn-alt full" type="submit">Guardar</button>
     </form>
 
-    <h2>Tu lista <span data-rv-count></span></h2>
+    <h2>Todo lo que hay que cambiar <span data-rv-count></span></h2>
     <p data-rv-empty>Todavía no hay nada. Lo que cambies en la web aparecerá aquí.</p>
     <ul class="rv-list" data-rv-list></ul>
-
-    <div class="rv-send" data-rv-send hidden>
-      <p><b>Aún no nos ha llegado.</b> La lista se guarda solo en este móvil u ordenador hasta que la envíes.</p>
-      <button class="btn btn-go" type="button" data-rv-wa>Enviar la revisión</button>
-      <button class="btn btn-alt" type="button" data-rv-copy>Copiar los textos</button>
-      <p class="rv-status" role="status" data-rv-status></p>
-    </div>
   </div>
 </main>
