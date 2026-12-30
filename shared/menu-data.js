@@ -19,6 +19,7 @@ window.MENU_DATA = [
   {
     id: 'hamburguesas',
     name: 'Hamburguesas',
+    note: 'Todas llevan patatas incluidas.',
     items: [
       { name: 'Smash-Ayna', desc: '220 g de carne de vacuno, salsa BBQ, quesos mozzarella y cheddar y cebolla frita.', price: '14,90€', image: U + 'smash-ayna.webp', tags: ['queso'], origin: 'USA', spec: '220 g', ing: ['Carne de vacuno', 'Salsa BBQ', 'Mozzarella', 'Cheddar', 'Cebolla frita'] },
       { name: 'La blanquirroja', desc: '180 g de vacuno, queso brie, pimiento ahumado caramelizado, mayonesa de trufa, tomate y rúcula.', price: '13,90€', image: U + 'blanquirroja.webp', tags: ['queso'], origin: 'PERÚ', spec: '180 g', ing: ['Carne de vacuno', 'Queso brie', 'Pimiento ahumado caramelizado', 'Mayonesa de trufa', 'Tomate', 'Rúcula'] },
@@ -35,6 +36,7 @@ window.MENU_DATA = [
   {
     id: 'pulled',
     name: 'Pulled burgers',
+    note: 'Todas llevan patatas incluidas.',
     items: [
       { name: 'La Manchayna', desc: 'Pulled pork, guacamole, boniato y cebolla.', price: '12,80€', image: U + 'la-manchayna.webp', ing: ['Pulled pork', 'Guacamole', 'Boniato', 'Cebolla'] },
       { name: 'A la brasa', desc: 'Pulled pollo a la brasa, jamón york, queso cheddar, salsa de ají amarillo, lechuga y tomate.', price: '12,80€', image: U + 'a-la-brasa.webp', tags: ['queso', 'picante'], origin: 'PERÚ', ing: ['Pollo a la brasa', 'Jamón york', 'Cheddar', 'Salsa de ají amarillo', 'Lechuga', 'Tomate'] }
