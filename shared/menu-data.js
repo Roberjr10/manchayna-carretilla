@@ -92,11 +92,17 @@ window.MENU_DATA = [
     ]
   },
   {
-    // PROVISIONAL (30/12/2026): 2 € cada una hasta tener la lista y los precios reales del local
+    // Refrescos: lista del usuario (30/12/2026). PROVISIONAL: precio de 2 €, y si venden agua y cerveza
     id: 'bebidas',
     name: 'Bebidas',
     items: [
-      { name: 'Refresco', desc: 'Dinos cuál quieres en «Notas».', price: '2,00€' },
+      { name: 'Coca-Cola', desc: 'Bien fría.', price: '2,00€' },
+      { name: 'Coca-Cola Zero', desc: 'Sin azúcar.', price: '2,00€' },
+      { name: 'Aquarius limón', desc: 'Bien frío.', price: '2,00€' },
+      { name: 'Aquarius naranja', desc: 'Bien frío.', price: '2,00€' },
+      { name: 'Nestea', desc: 'Té frío.', price: '2,00€' },
+      { name: 'Fanta limón', desc: 'Bien fría.', price: '2,00€' },
+      { name: 'Fanta naranja', desc: 'Bien fría.', price: '2,00€' },
       { name: 'Agua', desc: 'Agua mineral.', price: '2,00€' },
       { name: 'Cerveza', desc: 'Solo para mayores de 18 años.', price: '2,00€' }
     ]

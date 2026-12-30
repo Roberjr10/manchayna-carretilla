@@ -493,7 +493,9 @@ dialog.cart { scroll-padding-bottom: 190px; }
 .drinks-list li > span:first-child { flex: 1; }
 .drinks-list .price { font-size: 22px; font-style: normal; }
 .drinks-list .drinks-note { min-height: 0; padding: 12px 0 16px; font-size: 13px; font-weight: 400; color: var(--muted); }
-.drinks > .btn { width: 100%; position: sticky; bottom: 0; }
+.drinks-list .drinks-more { display: block; }
+.drinks-more summary { padding: 18px 0; color: var(--amber); cursor: pointer; }
+.drinks > .btn { width: 100%; position: sticky; bottom: 0; box-shadow: 0 24px 0 var(--card), 0 12px 0 var(--card); }
 .cart-upsell { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; padding: 12px 0; border-block: 1px dashed var(--line); }
 .cart-upsell p { width: 100%; margin: 0; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .cart-upsell button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--txt); font: inherit; font-size: 14px; cursor: pointer; }

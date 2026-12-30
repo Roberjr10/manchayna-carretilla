@@ -257,15 +257,15 @@
 
   /* ---------- Ventana de bebidas ---------- */
   const NOTAS = {
-    bebidas: 'Refresco: dinos cuál en «Notas». Cerveza: solo mayores de 18 años.',
+    bebidas: 'Cerveza: solo mayores de 18 años.',
     batidos: 'Los batidos van con agua. ¿Con leche? +0,50 €: dínoslo en «Notas».'
   };
   const bebidas = ['bebidas', 'batidos'].map(id => window.MENU_DATA.find(c => c.id === id)).filter(c => c?.items.length);
   const ventana = document.getElementById('bebida');
-  $('[data-drinks]').innerHTML = bebidas.map(c => c.items.map(i => `
+  $('[data-drinks]').innerHTML = bebidas.map(c => (c.id === 'batidos' && bebidas.length > 1 ? '<li class="drinks-more"><details><summary>¿Prefieres un batido?</summary><ul>' : '') + c.items.map(i => `
     <li><span>${esc(i.name)}</span><i class="price">${esc(i.price.replace('€', ' €'))}</i>
       <span class="buy"><button class="less" type="button" data-dec="${esc(i.name)}" aria-label="Quitar un ${esc(i.name)}">−</button><b></b><button class="add" type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+</button></span></li>`).join('')
-    + `<li class="drinks-note">${NOTAS[c.id]}</li>`).join('');
+    + `<li class="drinks-note">${NOTAS[c.id]}</li>` + (c.id === 'batidos' && bebidas.length > 1 ? '</ul></details></li>' : '')).join('');
   const textoBoton = () => { $('[data-drinks-ok]').textContent = $('.buy.on', ventana) ? 'Listo, ver mi pedido' : 'Sin bebida, gracias'; };
   ventana.addEventListener('close', () => document.getElementById('cart')?.showModal()); // también con Esc o tocando fuera
 
