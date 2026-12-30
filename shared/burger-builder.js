@@ -255,20 +255,6 @@
 
   const render = () => { renderStack(); renderSummary(); };
 
-  /* ---------- Ventana de bebidas ---------- */
-  const NOTAS = {
-    bebidas: 'Cerveza: solo mayores de 18 años.',
-    batidos: 'Los batidos van con agua. ¿Con leche? +0,50 €: dínoslo en «Notas».'
-  };
-  const bebidas = ['bebidas', 'batidos'].map(id => window.MENU_DATA.find(c => c.id === id)).filter(c => c?.items.length);
-  const ventana = document.getElementById('bebida');
-  $('[data-drinks]').innerHTML = bebidas.map(c => (c.id === 'batidos' && bebidas.length > 1 ? '<li class="drinks-more"><details><summary>¿Prefieres un batido?</summary><ul>' : '') + c.items.map(i => `
-    <li><span>${esc(i.name)}</span><i class="price">${esc(i.price.replace('€', ' €'))}</i>
-      <span class="buy"><button class="less" type="button" data-dec="${esc(i.name)}" aria-label="Quitar un ${esc(i.name)}">−</button><b></b><button class="add" type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+</button></span></li>`).join('')
-    + `<li class="drinks-note">${NOTAS[c.id]}</li>` + (c.id === 'batidos' && bebidas.length > 1 ? '</ul></details></li>' : '')).join('');
-  const textoBoton = () => { $('[data-drinks-ok]').textContent = $('.buy.on', ventana) ? 'Listo, ver mi pedido' : 'Sin bebida, gracias'; };
-  ventana.addEventListener('close', () => document.getElementById('cart')?.showModal()); // también con Esc o tocando fuera
-
   // La burger montada entra en el carrito como un plato más
   function addToCart() {
     const desc = [
@@ -278,18 +264,13 @@
       unidades('salsa') ? 'Salsas: ' + conCantidad('salsa').join(', ') : ''
     ].filter(Boolean).join('. ') + '.';
     const name = window.addCustomBurger({ desc, price: eur(total()) });
-    // el carrito de app.js escucha los clics en [data-add]
-    if (bebidas.length) document.body.dataset.drinksAsked = ''; // el carrito ya no vuelve a sugerir batido
+    // el carrito de app.js escucha los clics en [data-add]; después ofrece bebida y abre el pedido
     const ghost = document.createElement('button');
     ghost.dataset.add = name;
     ghost.hidden = true;
     document.body.append(ghost);
     ghost.click();
     ghost.remove();
-    if (!bebidas.length) return document.getElementById('cart')?.showModal();
-    textoBoton();
-    ventana.showModal();
-    ventana.scrollTop = 0;
   }
 
   // deja el configurador como al entrar: con lechuga y tomate puestos
@@ -310,7 +291,6 @@
   }
 
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-drinks]')) return textoBoton(); // sumar y restar lo hace app.js
     const opt = e.target.closest('[data-opt]');
     if (opt) {
       const g = opt.dataset.opt, n = opt.dataset.name;

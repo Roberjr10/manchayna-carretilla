@@ -150,6 +150,31 @@
   const lines = () => [...cart].map(([n, q]) => [byName(n), q]).filter(([i]) => i);
   const total = () => lines().reduce((a, [i, q]) => a + num(i.price) * q, 0);
 
+  /* ---------- Ventana de bebidas: sale al añadir una burger ---------- */
+  const catItems = id => MENU_DATA.find(c => c.id === id)?.items || [];
+  const isBurger = i => ['hamburguesas', 'pulled', 'custom'].some(id => catItems(id).includes(i));
+  const hasDrink = () => lines().some(([i]) => ['bebidas', 'batidos'].some(id => catItems(id).includes(i)));
+  // Se pregunta una vez por pedido (al vaciarlo se olvida); en el configurador, con cada burger montada
+  const ASKED = 'manchayna-bebida';
+  let asked = false;
+  try { asked = !!sessionStorage.getItem(ASKED); } catch {}
+  const setAsked = v => { asked = v; try { v ? sessionStorage.setItem(ASKED, '1') : sessionStorage.removeItem(ASKED); } catch {} };
+  const builder = body.classList.contains('builder-page');
+  const drinks = document.createElement('dialog');
+  if (body.dataset.mode === 'cart') {
+    const row = i => `<li><span>${esc(i.name)}</span><i class="price">${eur(num(i.price))}</i>
+      <span class="buy"><button class="less" type="button" data-dec="${esc(i.name)}" aria-label="Quitar un ${esc(i.name)}">−</button><b></b><button class="add" type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+</button></span></li>`;
+    drinks.className = 'cart drinks';
+    drinks.setAttribute('aria-labelledby', 'h-bebida');
+    drinks.innerHTML = `<div class="cart-head"><h2 class="anton" id="h-bebida">¿Algo para beber?</h2><button class="cart-x" type="button" data-close aria-label="Cerrar">×</button></div>
+      <p class="drinks-lead"><b>Tu burger ya está en el pedido</b>, con sus patatas incluidas.</p>
+      <ul class="drinks-list">${catItems('bebidas').map(row).join('')}<li class="drinks-note">Cerveza: solo mayores de 18 años.</li>
+        <li class="drinks-more"><details><summary>¿Prefieres un batido?</summary><ul>${catItems('batidos').map(row).join('')}<li class="drinks-note">Los batidos van con agua. ¿Con leche? +0,50 €: dínoslo en «Notas».</li></ul></details></li></ul>
+      <button class="btn btn-go" type="button" data-close data-drinks-ok></button>`;
+    body.append(drinks);
+    if (builder) drinks.addEventListener('close', () => document.getElementById('cart')?.showModal()); // también con Esc o tocando fuera
+  }
+
   function renderCart(bump) {
     try { sessionStorage.setItem('manchayna-cart', JSON.stringify([...cart])); } catch {}
     const count = lines().reduce((a, [, q]) => a + q, 0);
@@ -165,6 +190,8 @@
       n.classList.toggle('on', !!q);
       n.querySelector('b').textContent = q || '';
     });
+    $$('[data-drinks-ok]').forEach(b => { b.textContent = !hasDrink() ? 'Sin bebida, gracias' : builder ? 'Listo, ver mi pedido' : 'Listo, seguir pidiendo'; });
+    if (!count) setAsked(false);
     $$('[data-cart-list]').forEach(list => {
       list.innerHTML = count ? lines().map(([i, q]) => `
         <li><span class="l-name">${esc(i.name)}${i.custom ? `<small>${esc(i.desc)}</small>` : ""}</span>
@@ -173,8 +200,7 @@
         : '<li class="empty">Tu pedido está vacío. Añade algo de la carta.</li>';
     });
     // Sugerencia: si falta un entrante o un batido, se ofrece el primero de esa categoría
-    const cat = id => MENU_DATA.find(c => c.id === id)?.items || [];
-    const sug = count ? ['entrantes', 'batidos'].filter(id => !(id === 'batidos' && ('drinksAsked' in body.dataset || lines().some(([i]) => cat('bebidas').includes(i)))) && !lines().some(([i]) => cat(id).includes(i))).map(id => cat(id)[0]).filter(Boolean) : [];
+    const sug = count ? ['entrantes', 'batidos'].filter(id => !(id === 'batidos' && (asked || hasDrink())) && !lines().some(([i]) => catItems(id).includes(i))).map(id => catItems(id)[0]).filter(Boolean) : [];
     $$('[data-cart-list]').forEach(list => {
       let box = list.nextElementSibling?.matches('.cart-upsell') ? list.nextElementSibling : null;
       if (!sug.length) return box?.remove();
@@ -191,8 +217,12 @@
     const dec = e.target.closest('[data-dec]');
     if (add) {
       if (add.closest('.cart-upsell')) track('Sugerencia añadida', { plato: add.dataset.add });
-      cart.set(add.dataset.add, (cart.get(add.dataset.add) || 0) + 1); renderCart(true);
+      cart.set(add.dataset.add, (cart.get(add.dataset.add) || 0) + 1);
+      const offer = drinks.isConnected && !add.closest('dialog.cart') && isBurger(byName(add.dataset.add)) && (builder || !(asked || hasDrink()));
+      if (offer) setAsked(true);
+      renderCart(true);
       add.closest('dialog.zoom')?.close(); // la foto tapa la barra del pedido: se cierra para que se vea que se ha añadido
+      if (offer) { drinks.showModal(); drinks.scrollTop = 0; }
     }
     if (dec) {
       const q = cart.get(dec.dataset.dec) - 1;
