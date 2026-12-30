@@ -1,11 +1,11 @@
 /* ==========================================================================
    Monta tu Manchayna — configurador.
    Datos y precios tomados del póster "Crea tu propia Manchayna",
-   con la base actualizada a 8,00 € (confirmado por el negocio).
+   con la base actualizada a 10,00 € (pedido por el cliente el 30/12/2026).
    Independiente de shared/app.js: no toca la carta ni los pedidos actuales.
    ========================================================================== */
 (() => {
-  const BASE = 8, EXTRA_PROTE = 3, TOPPING = 1, SALSA = 0.5;
+  const BASE = 10, EXTRA_PROTE = 3, TOPPING = 1, SALSA = 0.5;
 
   // color = capa dibujada en el montaje (mientras no haya fotos recortadas)
   const PROTES = [

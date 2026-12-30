@@ -49,5 +49,5 @@ Legales: `/aviso-legal/`, `/privacidad/`, `/cookies/`. CSS y JS de la web en `sh
 - [ ] Fecha de fin de la promoción de «Crea tu propia Manchayna», si se quiere avisar.
 - [ ] Zona de reparto y coste del envío, si queréis que salgan escritos en la web.
       Ahora mismo dice que se confirman por WhatsApp.
-- [ ] El póster que circula pone 6,00 € de base y la web dice 8,00 €. Conviene
+- [ ] El póster que circula pone 6,00 € de base y la web dice 10,00 €. Conviene
       retirar o corregir el póster.
