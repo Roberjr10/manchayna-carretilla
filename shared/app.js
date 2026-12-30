@@ -159,20 +159,23 @@
   let asked = false;
   try { asked = !!sessionStorage.getItem(ASKED); } catch {}
   const setAsked = v => { asked = v; try { v ? sessionStorage.setItem(ASKED, '1') : sessionStorage.removeItem(ASKED); } catch {} };
-  const builder = body.classList.contains('builder-page');
+  // «Seguir pidiendo»: en la carta cierra la ventana; desde el inicio o el configurador lleva a la carta
+  const cartaUrl = document.querySelector('.cat') ? '' : document.querySelector('.site-nav a[href$="carta/"]')?.href;
+  const keepBtn = cartaUrl ? `<a class="btn btn-alt" href="${esc(cartaUrl)}" data-keep>Seguir pidiendo</a>`
+    : '<button class="btn btn-alt" type="button" data-close data-keep>Seguir pidiendo</button>';
   const drinks = document.createElement('dialog');
   if (body.dataset.mode === 'cart') {
     const row = i => `<li><span>${esc(i.name)}</span><i class="price">${eur(num(i.price))}</i>
-      <span class="buy"><button class="less" type="button" data-dec="${esc(i.name)}" aria-label="Quitar un ${esc(i.name)}">−</button><b></b><button class="add" type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+</button></span></li>`;
+      <span class="buy"><button class="less" type="button" data-dec="${esc(i.name)}" aria-label="Quitar un ${esc(i.name)}">−</button><b aria-live="polite"></b><button class="add" type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+</button></span></li>`;
     drinks.className = 'cart drinks';
     drinks.setAttribute('aria-labelledby', 'h-bebida');
     drinks.innerHTML = `<div class="cart-head"><h2 class="anton" id="h-bebida">¿Algo para beber?</h2><button class="cart-x" type="button" data-close aria-label="Cerrar">×</button></div>
-      <p class="drinks-lead"><b>Tu burger ya está en el pedido</b>, con sus patatas incluidas.</p>
+      <p class="drinks-lead"><b>✓ Tu burger ya está en el pedido</b>, con sus patatas incluidas.</p>
       <ul class="drinks-list">${catItems('bebidas').map(row).join('')}<li class="drinks-note">Cerveza: solo mayores de 18 años.</li>
         <li class="drinks-more"><details><summary>¿Prefieres un batido?</summary><ul>${catItems('batidos').map(row).join('')}<li class="drinks-note">Los batidos van con agua. ¿Con leche? +0,50 €: dínoslo en «Notas».</li></ul></details></li></ul>
-      <button class="btn btn-go" type="button" data-close data-drinks-ok></button>`;
+      <div class="drinks-foot">${keepBtn}<button class="btn btn-go" type="button" data-cart-open>Ver mi pedido</button></div>`;
     body.append(drinks);
-    if (builder) drinks.addEventListener('close', () => document.getElementById('cart')?.showModal()); // también con Esc o tocando fuera
+    document.querySelector('#cart .cart-list').insertAdjacentHTML('afterend', `<div class="cart-keep">${keepBtn}</div>`);
   }
 
   function renderCart(bump) {
@@ -190,7 +193,6 @@
       n.classList.toggle('on', !!q);
       n.querySelector('b').textContent = q || '';
     });
-    $$('[data-drinks-ok]').forEach(b => { b.textContent = !hasDrink() ? 'Sin bebida, gracias' : builder ? 'Listo, ver mi pedido' : 'Listo, seguir pidiendo'; });
     if (!count) setAsked(false);
     $$('[data-cart-list]').forEach(list => {
       list.innerHTML = count ? lines().map(([i, q]) => `
@@ -208,9 +210,13 @@
       box.innerHTML = '<p>¿Lo completas?</p>' + sug.map(i =>
         `<button type="button" data-add="${esc(i.name)}" aria-label="Añadir ${esc(i.name)} al pedido">+ ${esc(i.name)} <b>${eur(num(i.price))}</b></button>`).join('');
     });
-    $$('[data-order] [type=submit]').forEach(b => { b.disabled = !count; });
+    $$('.cart-keep [data-keep]').forEach(b => { b.textContent = count ? 'Seguir pidiendo' : 'Ver la carta'; });
+    $$('[data-order]').forEach(f => { f.hidden = !count; }); // sin platos no hay nada que rellenar
     if (count) $$('[data-sent]').forEach(n => n.remove()); // nuevo pedido: fuera la confirmación anterior
   }
+
+  // Al volver «atrás» el móvil enseña la página congelada, con el pedido de antes: se recarga con el actual
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
 
   document.addEventListener('click', e => {
     const add = e.target.closest('[data-add]');
@@ -230,7 +236,10 @@
       renderCart();
       if (!(q > 0)) dec.closest('.buy')?.lastElementChild.focus({ preventScroll: true }); // el «−» desaparece: no perder el foco
     }
-    if (e.target.closest('[data-cart-open]')) document.getElementById('cart')?.showModal();
+    if (e.target.closest('[data-cart-open]')) {
+      e.target.closest('dialog')?.close(); // de la ventana de bebidas se pasa al pedido, sin apilar ventanas
+      document.getElementById('cart')?.showModal();
+    }
     if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
     if (e.target.tagName === 'DIALOG') e.target.close(); // clic en el fondo
   });
@@ -272,6 +281,8 @@
       form.closest('dialog').querySelector('[data-sent]')?.remove();
       form.closest('dialog').querySelector('.cart-head').after(sent);
       renderCart();
+      sent.tabIndex = -1;
+      sent.focus({ preventScroll: true }); // el formulario se oculta: el foco y el lector de pantalla van a la confirmación
       form.closest('dialog').scrollTop = 0; // en móvil la hoja está abajo del todo: que se vea la confirmación
     }
     if (form.matches('[data-wa-form]')) {

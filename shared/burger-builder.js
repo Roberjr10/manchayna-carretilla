@@ -240,6 +240,7 @@
     const ready = unidades('prote') > 0;
     $('[data-send]').setAttribute('aria-disabled', !ready);
     $('[data-hint]').hidden = ready;
+    if (ready) $('[data-hint]').textContent = 'Elige primero una proteína';
   }
 
   // refresca el estado visible de cada opción (encendida, cantidad y precio)
@@ -264,7 +265,7 @@
       unidades('salsa') ? 'Salsas: ' + conCantidad('salsa').join(', ') : ''
     ].filter(Boolean).join('. ') + '.';
     const name = window.addCustomBurger({ desc, price: eur(total()) });
-    // el carrito de app.js escucha los clics en [data-add]; después ofrece bebida y abre el pedido
+    // el carrito de app.js escucha los clics en [data-add]; después ofrece bebida
     const ghost = document.createElement('button');
     ghost.dataset.add = name;
     ghost.hidden = true;
@@ -316,7 +317,10 @@
       // sin proteína no hay burger
       if (send.getAttribute('aria-disabled') === 'true') return $('#paso-base').scrollIntoView({ behavior: 'smooth', block: 'start' });
       addToCart();
-      limpiar();   // listo para montar otra
+      limpiar();   // listo para montar otra, y se dice: si no, parece que la página se ha quedado parada
+      $('[data-hint]').innerHTML = '<b>✓ Burger añadida al pedido.</b> Elige proteína para montar otra o <a href="../carta/">sigue en la carta</a>.';
+      $('#paso-base').open = true;
+      $('#paso-base').scrollIntoView({ block: 'start' });
     }
   });
 

@@ -484,7 +484,7 @@ dialog.cart { scroll-padding-bottom: 190px; }
 .cart-sent { margin-bottom: 14px; padding: 12px 14px; border: 1px solid rgba(37, 211, 102, .55); border-radius: 12px; background: rgba(37, 211, 102, .1); font-size: 14px; line-height: 1.45; }
 .cart-sent b { display: block; color: #25D366; }
 .cart-sent a { display: inline-block; margin-top: 6px; text-decoration: underline; text-underline-offset: 3px; }
-/* Ventana de bebidas del configurador (hereda de dialog.cart) */
+/* Ventana de bebidas (hereda de dialog.cart) */
 .drinks[open] { animation: sheet .28s cubic-bezier(.2, .8, .2, 1); }
 @keyframes sheet { from { transform: translateY(40px); opacity: 0; } }
 .drinks-lead { color: var(--muted); margin-bottom: 10px; }
@@ -495,7 +495,17 @@ dialog.cart { scroll-padding-bottom: 190px; }
 .drinks-list .drinks-note { min-height: 0; padding: 12px 0 16px; font-size: 13px; font-weight: 400; color: var(--muted); }
 .drinks-list .drinks-more { display: block; }
 .drinks-more summary { padding: 18px 0; color: var(--amber); cursor: pointer; }
-.drinks > .btn { width: 100%; position: sticky; bottom: 0; box-shadow: 0 24px 0 var(--card), 0 12px 0 var(--card); }
+.drinks-foot { position: sticky; bottom: -24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 0 calc(24px + env(safe-area-inset-bottom)); margin-bottom: -24px; background: var(--card); }
+.drinks-foot .btn { padding: 10px 8px; font-size: 16px; letter-spacing: .03em; }
+.cart-keep { margin-bottom: 18px; }
+.cart-keep .btn { width: 100%; min-height: 48px; padding: 8px 16px; font-size: 16px; }
+.cart-sent:focus { outline: none; }
+/* con una ventana abierta, el fondo no se mueve */
+html { scrollbar-gutter: stable; } /* en ordenador, que no salte al quitar la barra */
+html:has(dialog[open]), .crios:has(dialog[open]) body { overflow: hidden; }
+dialog.cart { overscroll-behavior: contain; }
+.totalbar .hint b { font: inherit; font-weight: 700; letter-spacing: 0; text-shadow: none; color: #9BDD5E; }
+.totalbar .hint a { display: inline-block; padding: 12px 0; margin: -12px 0; color: var(--mus); text-decoration: underline; text-underline-offset: 3px; }
 .cart-upsell { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; padding: 12px 0; border-block: 1px dashed var(--line); }
 .cart-upsell p { width: 100%; margin: 0; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .cart-upsell button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--txt); font: inherit; font-size: 14px; cursor: pointer; }
